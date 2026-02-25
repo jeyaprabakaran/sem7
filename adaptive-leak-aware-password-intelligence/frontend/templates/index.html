@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAPIS — Adaptive Leak-Aware Password Intelligence System</title>
+  <meta name="description" content="Research-grade cybersecurity tool for intelligent password risk assessment using entropy analysis, breach database checking, and ML classification." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ HEADER ═══ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="url(#g1)" stroke-width="2"/>
+          <path d="M14 20c0-3.314 2.686-6 6-6s6 2.686 6 6v8H14v-8z" fill="url(#g2)" opacity=".85"/>
+          <rect x="11" y="26" width="18" height="8" rx="3" fill="url(#g2)"/>
+          <circle cx="20" cy="30" r="2" fill="#fff" opacity=".9"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#7c3aed"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="14" y1="14" x2="26" y2="34">
+              <stop stop-color="#8b5cf6"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">LAPIS</span>
+        <span class="brand-subtitle">Password Intelligence System</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <span class="badge-version">v1.0 Research</span>
+      <span class="status-dot" id="status-dot" title="System Online"></span>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1z" fill="currentColor"/>
+      </svg>
+      Research-Grade Cybersecurity Tool
+    </div>
+    <h1 class="hero-title">
+      Know Your Password's
+      <span class="gradient-text">True Risk Level</span>
+    </h1>
+    <p class="hero-description">
+      Multi-vector intelligence engine combining entropy analysis, breach-database detection,
+      ML classification, and mathematical attack simulation — all defensive, all ethical.
+    </p>
+
+    <!-- ─── INPUT SECTION ─── -->
+    <div class="input-card" id="input-card">
+      <div class="input-wrapper">
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <input
+          type="password"
+          id="password-input"
+          class="password-input"
+          placeholder="Enter a password to analyse..."
+          autocomplete="new-password"
+          spellcheck="false"
+        />
+        <button class="toggle-visibility" id="toggle-vis" title="Toggle visibility" aria-label="Toggle password visibility">
+          <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <svg class="eye-closed hidden" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="analyse-btn" id="analyse-btn">
+          <span class="btn-text">Analyse</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </div>
+
+      <!-- Real-time mini bar -->
+      <div class="mini-strength-bar">
+        <div class="mini-bar-track">
+          <div class="mini-bar-fill" id="mini-bar-fill"></div>
+        </div>
+        <span class="mini-bar-label" id="mini-bar-label">Start typing...</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ RESULTS ═══ -->
+<main class="results-section" id="results-section" style="display:none;">
+  
+  <!-- ── Composite Score Card ── -->
+  <div class="container">
+    <div class="score-row">
+      
+      <!-- Radial Score -->
+      <div class="score-card" id="score-card">
+        <div class="radial-wrapper">
+          <svg class="radial-svg" viewBox="0 0 200 200">
+            <circle class="radial-bg" cx="100" cy="100" r="80" fill="none" stroke="#1e293b" stroke-width="14"/>
+            <circle class="radial-arc" id="radial-arc" cx="100" cy="100" r="80" fill="none"
+              stroke="url(#radial-grad)" stroke-width="14"
+              stroke-linecap="round"
+              stroke-dasharray="502.6"
+              stroke-dashoffset="502.6"
+              transform="rotate(-90 100 100)"
+            />
+            <defs>
+              <linearGradient id="radial-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop id="grad-stop1" offset="0%" stop-color="#7c3aed"/>
+                <stop id="grad-stop2" offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="radial-center">
+            <span class="radial-score" id="radial-score">--</span>
+            <span class="radial-label">/ 100</span>
+          </div>
+        </div>
+        <div class="risk-tier-badge" id="risk-tier-badge">
+          <span class="tier-icon" id="tier-icon">--</span>
+          <span class="tier-name" id="tier-name">Awaiting Analysis</span>
+        </div>
+      </div>
+
+      <!-- Summary + Leak Alert -->
+      <div class="summary-col">
+        <div class="leak-alert hidden" id="leak-alert">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-body">
+            <strong>Data Breach Detected!</strong>
+            <p id="leak-message"></p>
+          </div>
+        </div>
+        <div class="summary-text" id="summary-text"></div>
+        <div class="component-scores" id="component-scores"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 4-Panel Grid ── -->
+  <div class="container panels-grid">
+    
+    <!-- Panel 1: Rule Analysis -->
+    <div class="panel" id="panel-rules">
+      <div class="panel-header">
+        <div class="panel-icon rule-icon">📋</div>
+        <h2 class="panel-title">Rule-Based Analysis</h2>
+        <div class="panel-badge" id="rule-grade">--</div>
+      </div>
+      <div class="rules-list" id="rules-list"></div>
+    </div>
+
+    <!-- Panel 2: Entropy Analysis -->
+    <div class="panel" id="panel-entropy">
+      <div class="panel-header">
+        <div class="panel-icon">⚡</div>
+        <h2 class="panel-title">Entropy Analysis</h2>
+      </div>
+      <div class="entropy-metrics" id="entropy-metrics"></div>
+      <div class="pattern-findings" id="pattern-findings"></div>
+    </div>
+
+    <!-- Panel 3: Attack Simulation -->
+    <div class="panel" id="panel-attacks">
+      <div class="panel-header">
+        <div class="panel-icon">⚔️</div>
+        <h2 class="panel-title">Attack Simulation</h2>
+        <div class="panel-badge warn" id="attack-risk">--</div>
+      </div>
+      <div class="attacks-list" id="attacks-list"></div>
+      <div class="gpu-spec">
+        <span>Profile: GPU High (RTX 4090 class — 10B guesses/sec)</span>
+      </div>
+    </div>
+
+    <!-- Panel 4: ML Classification -->
+    <div class="panel" id="panel-ml">
+      <div class="panel-header">
+        <div class="panel-icon">🤖</div>
+        <h2 class="panel-title">ML Classification</h2>
+      </div>
+      <div class="ml-result" id="ml-result"></div>
+      <div class="ml-probs" id="ml-probs"></div>
+    </div>
+
+  </div>
+
+  <!-- ── Suggestions Panel ── -->
+  <div class="container">
+    <div class="panel suggestions-panel" id="panel-suggestions">
+      <div class="panel-header">
+        <div class="panel-icon">✨</div>
+        <h2 class="panel-title">Secure Password Suggestions</h2>
+        <button class="refresh-btn" id="refresh-suggestions">↻ Refresh</button>
+      </div>
+      <div class="suggestions-grid" id="suggestions-grid"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>
+      <strong>LAPIS</strong> — Final Year Cybersecurity Research Project &nbsp;|&nbsp;
+      Defensive tool only. No plaintext passwords stored. SHA-256 hashed comparisons only.
+    </p>
+    <p class="footer-note">
+      Built with Python · Flask · scikit-learn · SQLite · Shannon Entropy · Bloom Filters
+    </p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════ COPY TOAST ═══ -->
+<div class="copy-toast hidden" id="copy-toast">✓ Copied to clipboard!</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

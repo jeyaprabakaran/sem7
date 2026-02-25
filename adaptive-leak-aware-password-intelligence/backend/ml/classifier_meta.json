@@ -1,0 +1,18 @@
+{
+  "accuracy": 0.9242,
+  "n_samples": 6000,
+  "feature_names": [
+    "length",
+    "shannon_entropy",
+    "charset_entropy",
+    "charset_diversity",
+    "pattern_score",
+    "leak_presence"
+  ],
+  "labels": {
+    "0": "Weak",
+    "1": "Moderate",
+    "2": "Strong",
+    "3": "Critical"
+  }
+}
